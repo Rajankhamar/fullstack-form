@@ -1,0 +1,7 @@
+services:
+  website:
+    image: ${DOCKERHUB_USERNAME:?Set DOCKERHUB_USERNAME}/static-ec2-apache:${IMAGE_TAG:-latest}
+    container_name: static-ec2-apache
+    restart: unless-stopped
+    ports:
+      - "80:80"

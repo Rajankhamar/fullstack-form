@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102441">
+  <title>Cloud and Application Development</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #18263b; background: #f4f7fb; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
+    main { width: min(680px, 100%); padding: clamp(28px, 7vw, 56px); border-radius: 20px; background: white; box-shadow: 0 18px 50px #132c4c16; }
+    p { color: #62718a; line-height: 1.7; }
+    h1 { margin: 0; color: #102441; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; }
+    .tag { display: inline-block; margin-bottom: 18px; color: #2864dc; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="tag">Static website · Apache2</span>
+    <h1>Hello from my EC2 website</h1>
+    <p>This static site is built as a Docker image, published to Docker Hub, and deployed to an Ubuntu EC2 instance by GitHub Actions.</p>
+    <p>Cloud and Application Development · Gujarat University</p>
+  </main>
+</body>
+</html>
