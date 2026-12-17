@@ -1,0 +1,19 @@
+FROM node:lts-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --no-audit --no-fund --fetch-retries=1 --fetch-timeout=120000
+COPY index.html ./
+COPY src ./src
+COPY public ./public
+RUN npm run build
+
+FROM httpd:2.4-alpine AS runtime
+RUN sed -i \
+    -e 's/^#LoadModule proxy_module /LoadModule proxy_module /' \
+    -e 's/^#LoadModule proxy_http_module /LoadModule proxy_http_module /' \
+    -e 's/^#LoadModule rewrite_module /LoadModule rewrite_module /' \
+    /usr/local/apache2/conf/httpd.conf \
+    && printf '\nInclude conf/extra/apache-vhost.conf\n' >> /usr/local/apache2/conf/httpd.conf
+COPY apache-vhost.conf /usr/local/apache2/conf/extra/apache-vhost.conf
+COPY --from=build /app/dist/ /usr/local/apache2/htdocs/
+EXPOSE 80
