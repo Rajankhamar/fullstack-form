@@ -104,5 +104,5 @@ jobs:
             export DOCKERHUB_USERNAME IMAGE_TAG
             docker compose -f docker-compose.static.prod.yml pull
             docker compose -f docker-compose.static.prod.yml up -d --wait --wait-timeout 120 --remove-orphans
-            curl --fail --silent --show-error http://localhost:8080/ | grep -q 'Hello from my EC2 website'
+            curl --fail --silent --show-error http://localhost:8095/ | grep -q 'Hello from my EC2 website'
             docker compose -f docker-compose.static.prod.yml ps
